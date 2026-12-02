@@ -1,0 +1,15 @@
+[package]
+name = "ferrite-amqp-types"
+description = "OASIS AMQP 1.0 binary type system and zero-copy codec"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+documentation.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[dependencies]
+bytes.workspace = true
+thiserror.workspace = true

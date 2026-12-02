@@ -1,0 +1,30 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/ferrite-amqp-types",
+    "crates/ferrite-amqp-protocol",
+    "crates/ferrite-amqp-tokio",
+    "crates/ferrite-amqp",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ferrite-rs/ferrite-amqp"
+documentation = "https://docs.rs/ferrite-amqp"
+readme = "README.md"
+keywords = ["amqp", "amqp10", "protocol", "sans-io", "messaging"]
+categories = ["network-programming", "asynchronous"]
+
+[workspace.dependencies]
+bytes = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["net", "io-util", "sync", "rt", "macros", "time"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "logging", "tls12"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rcgen = "0.13"
+
+ferrite-amqp-types = { version = "0.1.0", path = "crates/ferrite-amqp-types" }
+ferrite-amqp-protocol = { version = "0.1.0", path = "crates/ferrite-amqp-protocol" }
+ferrite-amqp-tokio = { version = "0.1.0", path = "crates/ferrite-amqp-tokio" }

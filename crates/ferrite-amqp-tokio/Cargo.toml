@@ -1,0 +1,25 @@
+[package]
+name = "ferrite-amqp-tokio"
+description = "Async Tokio and TLS transport driver for ferrite-amqp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+documentation.workspace = true
+readme.workspace = true
+keywords.workspace = true
+categories.workspace = true
+
+[features]
+default = []
+self-signed = ["dep:rcgen"]
+
+[dependencies]
+ferrite-amqp-types.workspace = true
+ferrite-amqp-protocol.workspace = true
+bytes.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-rustls.workspace = true
+rustls.workspace = true
+rcgen = { workspace = true, optional = true }
