@@ -1,0 +1,49 @@
+name: Publish to crates.io
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Check tag matches workspace version
+        run: |
+          tag_version="${GITHUB_REF_NAME#v}"
+          workspace_versions="$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[].version' | sort -u)"
+          if [ "$workspace_versions" != "$tag_version" ]; then
+            echo "Tag version ($tag_version) does not match workspace version(s):"
+            echo "$workspace_versions"
+            exit 1
+          fi
+      - run: cargo test --workspace --locked
+      - run: cargo publish --workspace --dry-run --locked
+
+  publish:
+    name: Publish workspace
+    needs: verify
+    runs-on: ubuntu-latest
+    environment:
+      name: crates-io
+      url: https://crates.io
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Authenticate with crates.io
+        id: auth
+        uses: rust-lang/crates-io-auth-action@v1
+      - name: Publish workspace crates
+        run: cargo publish --workspace --locked
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
