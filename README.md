@@ -41,6 +41,14 @@ Run the included broker example:
 cargo run -p ferrite-amqp --example simple_broker
 ```
 
+Run the in-memory queue broker demo:
+
+```sh
+cargo run -p ferrite-amqp --example queue_broker
+```
+
+The queue demo runs a producer and consumer against a local AMQP 1.0 connection. It keeps one queue in memory for the duration of the example; it is not a persistent broker or an Azure Service Bus-compatible emulator.
+
 ## License
 
 Licensed under either of [Apache License, Version 2.0](LICENSE-APACHE) or [MIT License](LICENSE-MIT) at your option.

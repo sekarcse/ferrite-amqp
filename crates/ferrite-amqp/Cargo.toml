@@ -27,3 +27,7 @@ tokio.workspace = true
 [[example]]
 name = "simple_broker"
 required-features = ["tokio"]
+
+[[example]]
+name = "queue_broker"
+required-features = ["tokio"]
